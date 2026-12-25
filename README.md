@@ -90,7 +90,7 @@ Then run the tests. They need [Node.js](https://nodejs.org) 20 or newer and take
 node tests/run.mjs
 ```
 
-They solve every kind of quiz question again from its wording, work out every sum shown on the page, count what each picture draws, and follow every piece on the slides. They also run every lesson in both languages and compare the numbers, colours, pictures and right answers. A new lesson needs its own checks in `tests/check.mjs` and `tests/pictures.mjs`. The tests say what is missing.
+They solve every kind of quiz question again from its wording, work out every sum shown on the page, count what each picture draws, and follow every piece on the slides. They also run every lesson in both languages, compare the numbers, colours, pictures and right answers, and check that Telugu sentences such as “9 నుండి 4 తీసివేస్తే 5” are true. A new lesson needs its own checks in `tests/check.mjs` and `tests/pictures.mjs`. The tests say what is missing.
 
 ## Credits
 

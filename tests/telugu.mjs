@@ -5,6 +5,7 @@
 // 2. Each Telugu line keeps the gaps, numbers, signs, sums and bold words of its English, and drops no word that can change.
 // 3. Every lesson is run in both languages with the same luck. Both must show the same numbers in the same colours,
 //    the same pictures and the same right answer, and no English word may be left in the Telugu.
+//    Sentences such as "9 నుండి 4 తీసివేస్తే 5" are worked out, so their numbers cannot trade places.
 import assert from 'node:assert/strict';
 import { read, scripts, world, part, mine, attempt, finish } from './load.mjs';
 const NAMES = 'LANGUAGES, TOPICS, SLIDES, WAYS, THING_NAMES, T, num, words, makeQuestion, deckFor, setNarrow, newThing, seed';
@@ -80,10 +81,34 @@ const all = h => `${bare(h).replace(/<[^>]+>/g, ' ')} ${labels(h).join(' ')}`.re
 const coloured = h => sorted([...h.matchAll(/<b class="([abc])">(.*?)<\/b>/gs)].map(([, k, x]) => k + digits(all(x)).join('/')));
 /* where a word sits and how big it is may depend on its length, and a full stop is kept beside a fraction only in English */
 const picture = h => sorted((bare(h).match(/<[^>]+>/g) || []).filter(t => t !== '</span>' && t !== '<span class="nw">').map(t => t.replace(/^<(text|svg) .*/s, '<$1>')));
-let texts = 0;
+/* what a Telugu sentence says about its numbers must be true, so two numbers cannot trade places in a corrected line */
+const N = '(\\(?−?\\d+(?:,\\d+)*(?:\\.\\d+)?\\)?(?:‹\\d+/\\d+›)?|‹\\d+/\\d+›)', CLAIMS = [
+  [`${N}(?:°C)? కంటే ${N}(?:°C)? (?:చిన్నది|తక్కువ)`, (a, b) => b < a],
+  [`${N}(?:°C)? కంటే ${N}(?:°C)? (?:పెద్దది|ఎక్కువ|వెచ్చగా|ఇంకా కుడి)`, (a, b) => b > a],
+  [`${N}(?: ముక్కలు?)?, (?:ఇంకా )?${N}(?: ముక్కలు?)? కలిపితే ${N}`, (a, b, c) => near(a + b, c)],
+  [`${N}(?: ముక్కల)? నుండి ${N}(?: ముక్కలు?)? తీసివేస్తే ${N}(?![\\d,.‹]| లో)`, (a, b, c) => near(a - b, c)],
+  [`${N} ముక్కల నుండి ${N} ముక్కలు? తీసివేస్తే ${N} లో ${N}`, (a, b, whole, c) => near(a - b, c)],
+  [`${N} చొప్పున ${N} [^\\d‹.]+? (?:కలిపితే|వేస్తే) ${N}`, (a, b, c) => near(a * b, c)],
+  [`${N} (?:ను|ని) ${N} తో గుణిస్తే ${N}`, (a, b, c) => near(a * b, c)],
+  [`${N} (?:ను|ని) ${N} తో భాగిస్తే ${N}`, (a, b, c) => near(a / b, c)],
+  [`${N} లో ${N}(?:%| శాతం) (?:= )?${N}(?![\\d,.%‹]| [×÷]| లో)`, (a, b, c) => near(a * b / 100, c)],
+  [`${N} లో ${N}% కనుక్కోండి: ${N} × ${N}`, (a, b, c, d) => a === c && b === d],
+  [`${N} లో ${N} శాతం ${N}\\. దాన్ని కలిపితే ${N}`, (a, b, c, d) => near(a + c, d)],
+  [`${N} లో ${N} శాతం ${N}\\. దాన్ని తీసివేస్తే ${N}`, (a, b, c, d) => near(a - c, d)],
+  [`${N}(?:%| శాతం) లో ${N}`, () => false],                              // 100 లో 25%, never 25% లో 100
+  [`${N} లో ${N} (?:=|అంటే) ${N}(?:%| శాతం)`, (a, b, c) => near(b / a * 100, c)],
+  [`${N} (?:ను|ని) దగ్గరి ${N} (?:కు|కి) సవరిస్తే ${N}`, (a, b, c) => near(Math.floor(a / b + 0.5) * b, c)]
+].map(([say, holds]) => [new RegExp(say, 'g'), holds]);
+const near = (a, b) => Math.abs(a - b) < 1e-9, worth = x => { const [, minus, whole, top, bottom] = /^\(?(−?)([\d,.]*)\)?(?:‹(\d+)\/(\d+)›)?$/.exec(x); return (minus ? -1 : 1) * ((+whole.replace(/,/g, '') || 0) + (top ? top / bottom : 0)); };
+let texts = 0, claims = 0;
+function holdsTrue(html) {
+  const said = bare(html).replace(/<svg.*?<\/svg>/gs, ' ').replace(/<span class="fr"[^>]*><i>(\d+)<\/i><i>(\d+)<\/i><\/span>/g, '‹$1/$2›').replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/ (?=[,.‹°%])/g, '');
+  for (const [re, holds] of CLAIMS) for (const [all, ...n] of said.matchAll(re)) { claims++; assert(holds(...n.map(worth)), `not true: ${all}`); }
+}
 function same(what, a, b) {
   if (a === undefined && b === undefined) return;
   texts++;
+  holdsTrue(b);
   const [x, y] = [a, b].map(h => all(h).replace(/S\.R\.Maths|BODMAS|PEMDAS|\b[a-d]{2}\b/g, '')), left = y.match(/[A-Za-z]{2,}/g);      // ad and bc are letters multiplied
   assert(!left, `English left in ${what}: ${left}: ${y}`);
   assert.equal(sorted(digits(y)), sorted(digits(x)), `other numbers in ${what}: ${y.trim()} | ${x.trim()}`);
@@ -107,4 +132,4 @@ en.TOPICS.forEach((t, i) => t.tabs.forEach((tab, j) => {
     each('the slides', w => { w.seed(n); return w.SLIDES[id].show(w.deckFor(lesson(w), id, level, n > 0)).flatMap(([say, pic, sum]) => [say, pic, sum || '']); });
   });
 }));
-finish(`${texts} texts the same in both languages`);
+finish(`${texts} texts the same in both languages, ${claims} statements worked out in Telugu`);
