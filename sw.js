@@ -2,8 +2,8 @@
    The page asks for a fresh copy every time it opens. A new copy is kept only when every file arrived, and it is
    used the next time the app opens. New files must be added to this list; tests/files.mjs fails if one is missing. */
 const BOX = 'sr-maths';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'fonts/lexend-latin.woff2',
-  'js/lang.js', 'js/core.js', 'js/pictures.js', 'js/topics/shared.js', 'js/topics/start.js', 'js/topics/operations.js', 'js/topics/numbers.js', 'js/topics/using.js', 'js/topics/all.js',
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'fonts/lexend-latin.woff2', 'fonts/noto-sans-telugu.woff2',
+  'js/lang.js', 'js/te.js', 'js/core.js', 'js/pictures.js', 'js/topics/shared.js', 'js/topics/start.js', 'js/topics/operations.js', 'js/topics/numbers.js', 'js/topics/using.js', 'js/topics/all.js',
   'js/slides/stage.js', 'js/slides/start.js', 'js/slides/operations.js', 'js/slides/numbers.js', 'js/slides/using.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 

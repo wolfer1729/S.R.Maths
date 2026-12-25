@@ -252,7 +252,7 @@ Object.assign(SLIDES, {
         [T`One plate has ${B(theThings(b))}.`, scene(TALL, dishes(1, b).plates, range(b).map(j => tok(id(0, j), dishes(1, b).at(0, j), look('c', dishes(1, b).s)))), B(b)],
         [T`Here {0:is|are} ${A(plural(a, 'plate'))}. Every plate has the same.`, scene(TALL, d.plates, each((i, j) => tok(id(i, j), d.at(i, j), look('c', d.s)))), a <= 6 ? `${fill(a, B(b)).join(' + ')} = ${qm}` : ask],
         [T`Make each plate into a row. ${A(plural(a, 'row'))} of ${B(b)} is written ${A(a)} × ${B(b)}.`, scene(TALL, rows), ask],
-        [T`Count in ${b}s, one row at a time: ${inSteps(b, a)}.`, scene(TALL, rows, range(a).map(i => { const [x, y] = r.at(i, b - 1); return tag(x + r.s / 2 + 24, y + 7, b * (i + 1), i * 5, { size: 19, fill: i === a - 1 ? HEX.c : HEX.ink }); })), done],
+        [T`Count in ${b}s, one row at a time: ${inSteps(b, a)}.`, scene(TALL, rows, range(a).map(i => { const [x, y] = r.at(i, b - 1); return tag(x + r.s / 2 + 24, y + 6, b * (i + 1), i * 5, { size: Math.min(19, r.s * 0.85), fill: i === a - 1 ? HEX.c : HEX.ink }); })), done],
         ...(a === b ? [] : [[T`Turn it on its side: ${B(plural(b, 'row'))} of ${A(a)}. It is still ${C(t)}.`, scene(TALL, each((i, j) => tok(id(i, j), turned.at(j, i), look('c', turned.s)))), `${B(b)} × ${A(a)} = ${C(num(t))}`]]),
         [T`On a number line: ${A(plural(a, 'jump'))} of ${B(b)}.`, numberLine(0, top, jumps(a, b), t, { unit: t > 50 && narrow ? 5 : 1, lanes: 2 }), done]];
     }
@@ -309,9 +309,9 @@ Object.assign(SLIDES, {
         const T1 = Math.floor(a / 10), k1 = Math.floor(T1 / b), left = T1 - k1 * b, o = a % 10, now = left * 10 + o, k2 = Math.floor(now / b), pic = (n, k) => duo(`<div class="plates">${range(b).map(() => `<div class="plate">${n ? blocks(hto(n), 'c', { u: 5 }) : ''}</div>`).join('')}</div>`, longDivision(a, b, 0, k));
         return [
           [T`Share ${A(num(a))} between ${B(b)}. Share the big pieces first: the tens.`, pic(0, 0), ask],
-          [T`${plural(T1, 'ten')} shared by ${b} gives ${k1} each.` + ' ' + (left ? T`${left} left over.` : T('Nothing is left over.')), pic(k1 * 10, 1), ask],
+          [T`${T1} {0:ten|tens} shared by ${b} gives ${k1} each.` + ' ' + (left ? T`${left} left over.` : T('Nothing is left over.')), pic(k1 * 10, 1), ask],
           [left ? T`Swap the ${plural(left, 'ten')} for ${left * 10} ones. Bring down the ${o}. That makes ${now}.` : T`Bring down the ones: ${o}.`, pic(k1 * 10, 1), ask],
-          [T`${plural(now, 'one')} shared by ${b} gives ${k2} each.` + ' ' + (r ? T`${r} left over.` : T('Nothing is left over.')), pic(q, 2), done],
+          [T`${now} {0:one|ones} shared by ${b} gives ${k2} each.` + ' ' + (r ? T`${r} left over.` : T('Nothing is left over.')), pic(q, 2), done],
           [T('Check: multiply back.'), pic(q, 2), check]];
       }
       const look = cubesOr(a), H = 252, across = a > 60 ? 20 : narrow || a <= 10 ? 10 : 15, pile = spots(a, [0, 0, SW(), 92], { across, most: 50 }), d = dishes(b, q + (r ? 1 : 0), 100, H - 100);

@@ -1,8 +1,10 @@
 @font-face { font-family: Lexend; src: url(../fonts/lexend-latin.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+/* fetched only when there are Telugu letters to show */
+@font-face { font-family: 'Noto Sans Telugu'; src: url(../fonts/noto-sans-telugu.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+200C-200D, U+25CC; }
 :root { --a: #1f66d1; --b: #c9400a; --c: #0f7f55; --ink: #17223f; --soft: #4b587a; --line: #b9c8de; --grid: #dfe8f4; --paper: #f7fafe; --sun: #ffce3a; color-scheme: light; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.55 Lexend, 'Trebuchet MS', sans-serif; font-variant-numeric: tabular-nums;
+body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.55 Lexend, 'Noto Sans Telugu', 'Trebuchet MS', sans-serif; font-variant-numeric: tabular-nums;
   background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) 0 0/24px 24px; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
@@ -14,11 +16,14 @@ h2 { font-size: 1.45rem; font-weight: 700; margin: 2.5rem 0 1rem; }
 .a { color: var(--a); } .b { color: var(--b); } .c { color: var(--c); }
 var { font-style: normal; font-weight: 700; }
 
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding: .6rem clamp(1rem, 4vw, 2.5rem); background: var(--sun); }
-.brand { display: flex; align-items: center; gap: .6rem; font-weight: 750; font-size: 1.25rem; text-decoration: none; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding: .6rem clamp(1rem, 4vw, 2.5rem); background: var(--sun); }
+.brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; font-weight: 750; font-size: 1.25rem; text-decoration: none; }
 .top nav { display: flex; gap: .25rem; margin-left: -.6rem; }
 .top nav a { padding: .55rem .6rem; text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; white-space: nowrap; }
 .top nav a:hover, .top nav a[aria-current] { border-color: var(--ink); }
+.langs { order: 1; } .langs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; line-height: 1.4; text-decoration: none; } .langs a:hover { background: #fff; }
+.langs a:lang(te) { font-family: sans-serif; }                       /* the letters of the device, so English pages need no Telugu font */
+@media (max-width: 640px) { .langs { order: 0; } .top nav { width: 100%; } }
 main { max-width: 1080px; margin: auto; padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) 5rem; }
 
 /* home */
@@ -78,7 +83,7 @@ main { max-width: 1080px; margin: auto; padding: clamp(1.25rem, 4vw, 2.5rem) cla
 .ways button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-width: 84px; min-height: 58px; padding: .4rem .5rem; background: #fff; border: 2px solid transparent; border-radius: 10px; font-size: .85rem; line-height: 1.2; font-weight: 500; color: var(--soft); }
 .ways button:hover { border-color: var(--line); color: var(--ink); } .ways [aria-pressed=true] { border-color: var(--ink); color: var(--ink); background: #fff4cf; font-weight: 600; }
 .pic > svg { display: block; margin-inline: auto; } .q-text p { margin: 0 0 .4rem; } .pic > * + *, .q-text > * + * { margin-top: 1rem; } .pic > .row + .row { margin-top: 0; }
-svg { max-width: 100%; height: auto; } svg text { font-family: Lexend, sans-serif; } svg text:not([fill]) { fill: var(--ink); }
+svg { max-width: 100%; height: auto; } svg text:not([fill]) { fill: var(--ink); }
 .wide { overflow-x: auto; } .grow { flex: 1 1 260px; min-width: 0; max-width: 640px; }
 .cap { max-width: 64ch; margin: 1rem auto 0; text-align: center; text-wrap: pretty; }
 .row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: center; padding: .7rem 0; } .row-l { font-weight: 600; text-align: right; font-size: 1.1rem; } .row-p { min-width: 0; }
@@ -101,7 +106,7 @@ svg { max-width: 100%; height: auto; } svg text { font-family: Lexend, sans-seri
 .f-x { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--b) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) #fbd9cb; }
 .strip { display: flex; height: 44px; } .strip span { min-width: 0; color: #fff; display: grid; place-items: center; font-weight: 700; } .strip.cut span { border-right: 2px solid #fff; }
 .f-part { background: repeating-linear-gradient(45deg, var(--b) 0 4px, #fff 4px 9px); }
-.grps { display: flex; flex-wrap: wrap; gap: 10px; } .grp { display: flex; border: 2px solid var(--ink); } .grp span { width: clamp(6px, 1.4vw, 14px); height: 34px; border-right: 1px solid var(--line); } .grp span:last-child { border: 0; }
+.grps { display: flex; flex-wrap: wrap; gap: 10px; } .grp { display: flex; max-width: 100%; border: 2px solid var(--ink); } .grp span { width: clamp(6px, 1.4vw, 14px); height: 34px; border-right: 1px solid var(--line); } .grp span:last-child { border: 0; }
 .box { display: grid; gap: 4px; max-width: 520px; margin: auto; align-items: center; text-align: center; font-size: 1.15rem; } .box > b { padding: .25rem; } .cell { display: grid; place-content: center; background: #cfe8dc; font-weight: 700; padding: .25rem; } .cell small { font-weight: 400; font-size: .8rem; } .k01, .k10 { background: #e2f2ea; } .k11 { background: #f2faf6; border: 1px solid var(--line); }
 .side { display: grid; grid-template-columns: auto minmax(0, 40ch); gap: 1.5rem; align-items: center; justify-content: center; margin-top: 1rem; } .side p { margin: 0; }
 .signs { border-collapse: collapse; font-size: 1.4rem; font-weight: 700; text-align: center; } .signs th { color: var(--soft); } .signs td, .signs th { width: 48px; height: 44px; } .signs td { border: 2px solid var(--line); } .signs .pos { color: var(--a); } .signs .neg { color: var(--b); } .signs .here { background: var(--sun); color: var(--ink); }
@@ -114,7 +119,7 @@ svg { max-width: 100%; height: auto; } svg text { font-family: Lexend, sans-seri
 .hundred { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 460px; margin: auto; } .hundred span { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); font-size: .95rem; } .hundred .on { background: var(--c); color: #fff; font-weight: 700; } .hundred .prime { box-shadow: inset 0 0 0 3px var(--sun); }
 .tags span { padding: .1rem .55rem; border: 2px solid var(--line); border-radius: 6px; } .tags .hit { border-color: var(--c); font-weight: 700; } .tags .best { background: var(--c); border-color: var(--c); color: #fff; font-weight: 700; } .row-p > .tags + .tags { margin-top: 6px; }
 .parts { display: flex; flex-wrap: wrap; gap: 5px; } .parts span { width: 48px; height: 48px; display: grid; place-items: center; color: #fff; font-weight: 700; }
-.ladder { display: grid; gap: 6px; max-width: 620px; margin: auto; } .rung { display: grid; grid-template-columns: 11.5rem 1fr; align-items: center; gap: 1rem; padding: .45rem .9rem; background: var(--paper); border: 1px solid var(--line); } .rung span { font-size: .95rem; line-height: 1.3; } .rung span::first-letter { text-transform: uppercase; } .rung b { font-size: 1.35rem; } mark { background: var(--sun); color: inherit; padding: .05em .2em; border-radius: 4px; }
+.ladder { display: grid; gap: 6px; max-width: 620px; margin: auto; } .rung { display: grid; grid-template-columns: 11.5rem 1fr; align-items: center; gap: 1rem; padding: .45rem .9rem; background: var(--paper); border: 1px solid var(--line); } .rung span { font-size: .95rem; line-height: 1.3; } .rung span:lang(en)::first-letter { text-transform: uppercase; } .rung b { font-size: 1.35rem; } mark { background: var(--sun); color: inherit; padding: .05em .2em; border-radius: 4px; }
 .pow { display: grid; gap: 8px; } .pow > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 6.5rem; gap: .75rem; align-items: center; font-weight: 600; } .pow i { display: block; height: 28px; background: var(--c); }
 
 .steps { padding: 0; margin: 0; list-style: none; counter-reset: s; display: grid; gap: .8rem; }
@@ -173,6 +178,12 @@ div.sum { display: flex; flex-wrap: wrap; justify-content: center; align-items: 
 .tt { border-collapse: collapse; margin: auto; } .tt th { width: 50px; height: 44px; color: var(--soft); } .tt td { padding: 0; border: 1px solid var(--line); } .tt button { width: 50px; height: 44px; border: 0; background: #fff; font-weight: 500; } .tt .in { background: #cfe8dc; } .tt .hit { background: var(--c); color: #fff; font-weight: 750; } .tt .twin { box-shadow: inset 0 0 0 3px var(--sun); } .tt button:hover { box-shadow: inset 0 0 0 2px var(--ink); }
 .sub { color: var(--soft); font-size: 1.05rem; margin: 1.25rem 0 .6rem; }
 
+/* Telugu letters have parts above and below the line, so lines of Telugu need more room */
+body:lang(te) { line-height: 1.7; }
+h1:lang(te), h2:lang(te), h3:lang(te) { line-height: 1.35; letter-spacing: 0; }
+.card b:lang(te), .card small:lang(te), .ctl label:lang(te), .ctl legend:lang(te), .ways button:lang(te), .rung span:lang(te), .tabs a:lang(te), .levels button:lang(te), .tools button:lang(te), .ends .btn:lang(te), .fr:lang(te) { line-height: 1.4; }
+.say:lang(te), .eq:lang(te) { line-height: 1.5; }
+
 @keyframes show { from { opacity: 0; } }
 .play .an { animation: show .3s both; animation-delay: calc(var(--wait, 0ms) + var(--i) * var(--d, 90ms)); }
 @media (prefers-reduced-motion: reduce) { .play .an { animation: none; } .stairs .mate { transition: none; } }
@@ -188,10 +199,10 @@ div.sum { display: flex; flex-wrap: wrap; justify-content: center; align-items: 
   .many { grid-template-columns: 1fr 1fr; gap: .8rem 1.25rem; } .many .ctl { grid-column: 1 / -1; }
   .many .small { grid-column: auto; grid-template-areas: "l l l l" "m o o p"; align-content: end; } .many .small input { display: none; } .many .small output { text-align: center; font-size: 1.4rem; }
   .ways { padding: .6rem .5rem; gap: .25rem; } .ways button { min-width: 72px; min-height: 54px; font-size: .78rem; padding: .3rem; }
-  .how { display: grid; } .mode { gap: 1.2rem; } .levels { flex-wrap: nowrap; gap: .3rem; } .levels button { flex: 1; justify-content: center; text-align: center; padding: .3rem .25rem; font-size: .85rem; line-height: 1.2; }
+  .how { display: grid; justify-content: stretch; } .mode { gap: 1.2rem; } .levels { flex-wrap: nowrap; gap: .3rem; } .levels button { flex: 1; justify-content: center; text-align: center; padding: .3rem .25rem; font-size: .85rem; line-height: 1.2; }
   .show { min-height: 31rem; } .scene { min-height: 236px; padding-block: .6rem; } .stage { width: 100%; max-width: 440px; } #body + .levels { margin: 1rem 0 0; } .is-ask .say { font-size: 1.1rem; } .is-ask .answers button { min-height: 56px; } .parts span { width: 41px; height: 41px; }
   .ends { display: grid; grid-template-columns: 1fr 1fr; } .ends .btn { justify-content: center; text-align: center; padding: .4rem .5rem; line-height: 1.2; } .duo .stage { width: calc(var(--w) * 1.05px); max-width: 100%; }
-  .turn { padding: .5rem .4rem; gap: .1rem; } .turn button:not(.btn) { padding: .3rem .55rem; min-width: 48px; justify-content: center; } .turn button:not(.btn) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .turn { padding: .5rem .4rem; gap: .1rem; } .turn .btn { padding-inline: clamp(.6rem, 5vw - .4rem, 1.4rem); } .turn button:not(.btn) { flex: 0 1 48px; min-width: 40px; padding: .3rem 0; justify-content: center; } .turn button:not(.btn) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .things { grid-template-columns: repeat(var(--k), minmax(0, 36px)); } div.sum { gap: .8rem; } .pat { font-size: 1.15rem; } .pat td { padding: .25rem .6rem; } .nc { font-size: 1.35rem; padding: .3rem .7rem; } .mrow { height: 48px; }
   .lab .tools { display: grid; grid-template-columns: repeat(3, 1fr); } .tools button { justify-content: center; text-align: center; padding: .3rem; font-size: .9rem; line-height: 1.2; }
   .note { margin: .5rem .9rem 0; }

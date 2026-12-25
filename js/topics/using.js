@@ -38,7 +38,7 @@ const PERCENT = {
         const v = r6(p * n / 100);
         return {
           eq: T`${A(p + '%')} of ${B(num(n))} = ${C(num(v))}`, say: T`${p} percent of ${num(n)} is ${num(v)}.`,
-          steps: [...(p === 50 ? [T`50% is one half: ${num(n)} ÷ 2 = ${C(num(v))}`] : p === 25 ? [T`25% is one quarter: ${num(n)} ÷ 4 = ${C(num(v))}`] : p === 10 ? [T`10% is one tenth: ${num(n)} ÷ 10 = ${C(num(v))}`] : [T`Quick way: 10% is ${num(n / 10)} (just divide by 10), then build up to ${p}%.`]), T`Any percent, step 1. Find 1%: ${num(n)} ÷ 100 = ${num(n / 100)}`, T`Step 2. Multiply by ${p}: ${num(n / 100)} × ${p} = ${C(num(v))}`],
+          steps: [...(p === 50 ? [T`50% is one half: ${num(n)} ÷ 2 = ${C(num(v))}`] : p === 25 ? [T`25% is one quarter: ${num(n)} ÷ 4 = ${C(num(v))}`] : p === 10 ? [T`10% is one tenth: ${num(n)} ÷ 10 = ${C(num(v))}`] : p === 5 ? [T`5% is half of 10%: ${num(n)} ÷ 10 ÷ 2 = ${C(num(v))}`] : p > 10 ? [T`Quick way: 10% is ${num(n / 10)} (just divide by 10), then build up to ${p}%.`] : []), T`Any percent, step 1. Find 1%: ${num(n)} ÷ 100 = ${num(n / 100)}`, T`Step 2. Multiply by ${p}: ${num(n / 100)} × ${p} = ${C(num(v))}`],
           ways: ways(
             way('bar', () => percentBar(p ? [{ p, cls: 'c', label: num(v) }] : [], n) + cap(T`The whole bar is 100%, which is ${B(num(n))}. The green part is ${A(p + '%')}, which is ${C(num(v))}.`)),
             way('grid', () => hundredGrid(fill(p, 'c')) + cap(T`${B(num(n))} shared over 100 squares puts ${num(n / 100)} in each. We want ${A(p)} {2:square|squares}: ${p} × ${num(n / 100)} = ${C(num(v))}.`)),
@@ -304,7 +304,7 @@ const SHAPES = {
       },
       ok: s => s.r > 1,
       ask: ({ r }) => { const ar = Math.random() < 0.5, x = r1(Math.PI * r * r), y = r1(2 * Math.PI * r); return { q: ar ? T`A circle has radius ${A(r)}. Roughly what is its area?` : T`A circle has radius ${A(r)}. Roughly what is its circumference?`, a: ar ? x : y, w: [x, y, r1(Math.PI * r), r1(4 * Math.PI * r * r), r * r], hint: circle(r) }; },
-      rules: [rule(T('Diameter'), '<var>d</var> = 2 × <var>r</var>'), rule(T('Circumference'), '2 × π × <var>r</var> = π × <var>d</var>'), rule(T('Circle area'), 'π × <var>r</var>²', T`π ≈ 3.14 or ${frac(22, 7)}`)]
+      rules: [rule(T('Diameter'), '<var>d</var> = 2 × <var>r</var>', T`${'<var>r</var>'} is the radius`), rule(T('Circumference'), '2 × π × <var>r</var> = π × <var>d</var>'), rule(T('Circle area'), 'π × <var>r</var>²', T`π ≈ 3.14 or ${frac(22, 7)}`)]
     },
     {
       id: 'box', name: T('Box||a solid shape'), controls: [ctl('l', T('Length'), 1, 8, 1, 'a'), ctl('w', T('Width'), 1, 8, 1, 'b'), ctl('h', T('Height'), 1, 8)], init: { l: 2, w: 2, h: 2 }, easy: { l: 4, w: 3, h: 3 },
@@ -319,6 +319,6 @@ const SHAPES = {
       },
       ok: s => s.l > 1 && s.w > 1 && s.h > 1,
       ask: ({ l, w, h }) => ({ q: T`A box is ${A(l)} long, ${B(w)} wide and ${h} high. What is its volume?`, a: l * w * h, w: [l + w + h, l * w, l * w * h + l * w, 2 * (l * w + w * h + l * h)], hint: layers(l, w, h).replace(/<figcaption>\d+<\/figcaption>/g, '') }),
-      rules: [rule(T('Box volume'), T('length × width × height')), rule(T('Box surface area'), '2 × (<var>l</var><var>w</var> + <var>w</var><var>h</var> + <var>l</var><var>h</var>)'), rule(T('Cube||the shape'), T('volume = side³ &nbsp; surface area = 6 × side²'))]
+      rules: [rule(T('Box volume'), T('length × width × height')), rule(T('Box surface area'), '2 × (<var>l</var><var>w</var> + <var>w</var><var>h</var> + <var>l</var><var>h</var>)', T`${'<var>l</var>'} is the length, ${'<var>w</var>'} the width, ${'<var>h</var>'} the height`), rule(T('Cube||the shape'), T('volume = side³ &nbsp; surface area = 6 × side²'))]
     }]
 };

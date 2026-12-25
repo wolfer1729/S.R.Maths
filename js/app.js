@@ -6,6 +6,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const ROUND = 10;
 document.documentElement.lang = LANG;
 $$('[data-t]').forEach(e => { e.textContent = T(e.textContent); });
+$('.top nav').setAttribute('aria-label', T('Main'));
+/* the other language, named in its own letters. Choosing it opens the same page again, and js/lang.js remembers it */
+$('.langs').innerHTML = Object.keys(LANGUAGES).filter(l => l !== LANG).map(l => `<a lang="${l}" hreflang="${l}">${LANGUAGES[l].name}</a>`).join('');
 
 /* redraw the open lesson when a phone is turned sideways */
 let redraw = null, onKey = null;
@@ -39,7 +42,7 @@ function speak(html, near) {
   if (hush) hush.textContent = hasVoice() ? '' : T('This device has no voice for this language. Read it together with someone.');
   if (!hasVoice()) return;
   const u = new SpeechSynthesisUtterance(spoken(html)), voice = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(LANG));
-  u.lang = LANG === 'te' ? 'te-IN' : 'en';
+  u.lang = LANGUAGES[LANG].voice;
   if (voice && LANG !== 'en') u.voice = voice;
   u.rate = 0.9;
   speechSynthesis.speak(u);
@@ -446,6 +449,7 @@ function route() {
     else home();
   }
   document.title = title;
+  $$('.langs a').forEach(a => { a.href = `?lang=${a.lang}${location.hash}`; });
   $$('.top nav a[href^="#"]').forEach(a => {
     const h = a.getAttribute('href').slice(2);
     if (h === (t === 'tables' || t === 'formulas' ? t : '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

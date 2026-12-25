@@ -2,7 +2,7 @@
   "id": "./",
   "name": "S.R.Maths",
   "short_name": "S.R.Maths",
-  "description": "Maths for children, with slideshows, pictures you can change, and quizzes.",
+  "description": "Maths for children in English and Telugu (తెలుగు), with slideshows, pictures you can change, and quizzes.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -18,9 +18,11 @@
     { "src": "screenshots/wide-1-home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Every topic, from counting to volume" },
     { "src": "screenshots/wide-2-slideshow.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "A slideshow teaches one small step at a time" },
     { "src": "screenshots/wide-3-play.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Change the numbers and choose a picture" },
+    { "src": "screenshots/wide-4-telugu.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Every lesson is also in Telugu" },
     { "src": "screenshots/narrow-1-home.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Every topic, from counting to volume" },
     { "src": "screenshots/narrow-2-slideshow.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "A slideshow teaches one small step at a time" },
     { "src": "screenshots/narrow-3-play.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Change the numbers and choose a picture" },
-    { "src": "screenshots/narrow-4-practise.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Practise with a picture to help" }
+    { "src": "screenshots/narrow-4-practise.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Practise with a picture to help" },
+    { "src": "screenshots/narrow-5-telugu.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Every lesson is also in Telugu" }
   ]
 }

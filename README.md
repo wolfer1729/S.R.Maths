@@ -1,6 +1,6 @@
 # S.R.Maths
 
-Maths lessons for children, taught with pictures that move. Open it at <https://wolfer1729.github.io/S.R.Maths/>.
+Maths lessons for children in English and Telugu (తెలుగు), taught with pictures that move. Open it at <https://wolfer1729.github.io/S.R.Maths/>.
 
 Every lesson has three parts:
 
@@ -24,6 +24,14 @@ There are no accounts, adverts or tracking. Best scores are saved only in the br
 | | | Factors and multiples | Shapes |
 
 Each of the four operations is taught with whole numbers, negative numbers, decimals and fractions. There is also a times-table grid and a printable formula book.
+
+## English or Telugu
+
+Press **తెలుగు** or **English** at the top of any page to change the language. The device remembers the choice. A browser that is set to Telugu shows Telugu from the first visit.
+
+To send someone the Telugu version, use this link: <https://wolfer1729.github.io/S.R.Maths/?lang=te>.
+
+Reading aloud in Telugu needs a Telugu voice on the device. If there is none, the page says so.
 
 ## Install it like an app
 
@@ -68,7 +76,13 @@ It is a plain website with nothing to build. Open `index.html` in a browser to t
 | `js/slides/` | the slideshow of each lesson. `stage.js` explains how a deck is made |
 | `js/core.js`, `js/pictures.js` | the drawings |
 | `js/app.js` | pages, slideshow player, sliders, quiz, voice and saved scores |
+| `js/te.js` | every text in Telugu, next to its English |
+| `js/lang.js` | chooses the language and puts the numbers into the texts |
 | `sw.js` | the list of files kept for use without the internet. Add a new file here too |
+
+**To correct the Telugu**, open `js/te.js`, find the sentence and change the Telugu on the right. The top of the file explains the parts to keep, such as `{0}`, where the lesson puts a number.
+
+**After changing an English text**, change it in `js/te.js` too, with its Telugu. The two are matched by the English text.
 
 Then run the tests. They need [Node.js](https://nodejs.org) 20 or newer and take a few seconds:
 
@@ -76,8 +90,8 @@ Then run the tests. They need [Node.js](https://nodejs.org) 20 or newer and take
 node tests/run.mjs
 ```
 
-They solve every kind of quiz question again from its wording, work out every sum shown on the page, count what each picture draws, and follow every piece on the slides. A new lesson needs its own checks in `tests/check.mjs` and `tests/pictures.mjs`. The tests say what is missing.
+They solve every kind of quiz question again from its wording, work out every sum shown on the page, count what each picture draws, and follow every piece on the slides. They also run every lesson in both languages and compare the numbers, colours, pictures and right answers. A new lesson needs its own checks in `tests/check.mjs` and `tests/pictures.mjs`. The tests say what is missing.
 
 ## Credits
 
-The typeface is [Lexend](https://www.lexend.com), used under the SIL Open Font License in `fonts/OFL.txt`.
+The typefaces are [Lexend](https://www.lexend.com) and [Noto Sans Telugu](https://fonts.google.com/noto/specimen/Noto+Sans+Telugu), used under the SIL Open Font License. Both licences are in `fonts/`.

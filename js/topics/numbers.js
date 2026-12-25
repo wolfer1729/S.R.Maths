@@ -221,7 +221,7 @@ const FRACTIONS = {
       },
       ok: s => s.k > 1 && s.n < s.d,
       ask: ({ n, d, k }) => ({ q: `${A(frac(n, d))} = ${vf(qm, d * k)}`, a: n * k, w: [n + k, n * k + 1, n + d * k - d], hint: frBar(fill(n, 'a'), d) + frBar([], d * k) }),
-      rules: [rule(T('Make an equal fraction'), `${vf(F.a, F.b)} = ${vf(`${F.a} × ${F.c}`, `${F.b} × ${F.c}`)}`, `${frac(1, 2)} = ${frac(3, 6)}`), rule(T('Simplify'), `${vf(F.a, F.b)} = ${vf(`${F.a} ÷ HCF`, `${F.b} ÷ HCF`)}`, T`${frac(8, 12)} = ${frac(2, 3)} &nbsp; (HCF is 4)`)]
+      rules: [rule(T('Make an equal fraction'), `${vf(F.a, F.b)} = ${vf(`${F.a} × ${F.c}`, `${F.b} × ${F.c}`)}`, `${frac(1, 2)} = ${frac(3, 6)}`), rule(T('Simplify'), `${vf(F.a, F.b)} = ${vf(`${F.a} ÷ ${T('HCF')}`, `${F.b} ÷ ${T('HCF')}`)}`, T`${frac(8, 12)} = ${frac(2, 3)} &nbsp; (HCF is 4)`)]
     },
     {
       id: 'compare', name: T('Which is bigger?'), controls: fracCtl(), init: { an: 1, ad: 2, bn: 1, bd: 3 }, norm: proper,
@@ -330,6 +330,6 @@ const FACTORS = {
       },
       ok: s => s.a !== s.b,
       ask: ({ a, b }) => { const h = gcd(a, b), l = lcm(a, b), H = Math.random() < 0.5; return { q: H ? T`Highest common factor of ${A(a)} and ${B(b)}` : T`Lowest common multiple of ${A(a)} and ${B(b)}`, a: H ? h : l, w: H ? [l, 1, 2, 3, h * 2] : [h, a * b, l * 2, a + b, l + a], hint: H ? row(A(a), tagList(factors(a))) + row(B(b), tagList(factors(b))) : row(A(a), tagList(multiplesUpTo(a, a * 5))) + row(B(b), tagList(multiplesUpTo(b, b * 5))) }; },
-      rules: [rule(T('Highest common factor'), T('the biggest number that divides both')), rule(T('Lowest common multiple'), T('the smallest number in both times tables')), rule(T('They are linked'), `HCF × LCM = ${F.a} × ${F.b}`, '2 × 12 = 4 × 6 = 24')]
+      rules: [rule(T('Highest common factor'), T('the biggest number that divides both')), rule(T('Lowest common multiple'), T('the smallest number in both times tables')), rule(T('They are linked'), `${T('HCF')} × ${T('LCM')} = ${F.a} × ${F.b}`, '2 × 12 = 4 × 6 = 24')]
     }]
 };
