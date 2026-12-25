@@ -1,5 +1,6 @@
 /* Number helpers and picture builders. Everything returns plain HTML/SVG strings. */
 'use strict';
+const LANG = pickLanguage();                                         // js/lang.js
 
 /* Phones get smaller pictures with fewer labels, instead of ones that have to be scrolled sideways. */
 let narrow = false;

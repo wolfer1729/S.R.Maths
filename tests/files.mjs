@@ -1,6 +1,6 @@
 // The files around the lessons: the offline list, the install details, and names that would clash.
 import fs from 'node:fs'; import assert from 'node:assert/strict';
-import { read, scripts, attempt, finish } from './load.mjs';
+import { read, scripts, world, attempt, finish } from './load.mjs';
 const here = f => fs.existsSync(new URL('../' + f, import.meta.url));
 
 attempt('offline copy', () => {                                      // sw.js must list every file the page needs
@@ -32,4 +32,11 @@ attempt('names', () => {                                             // all scri
 attempt('older tablets', () => {                                     // words Chrome 80 does not know
   for (const f of [...scripts, 'sw.js']) for (const bad of [/\.at\(-/, /\.replaceAll\(/, /\(\?<[=!]/, /[?&|]{2}=/, /\.findLast/, /structuredClone/, /Object\.hasOwn/, /\.toSorted|\.toReversed/]) assert(!bad.test(read(f)), `${f} uses ${bad}, which older tablets do not know`);
 });
-finish('offline list, install details, names and old-tablet rules');
+attempt('languages', () => {                                         // a browser set to a language the site does not have must get English, not a blank page
+  for (const asked of ['en', 'te', 'xx', 'constructor', '']) {
+    const { LANG, LANGUAGES, num } = world(asked, 'LANG, LANGUAGES, num');
+    assert.equal(LANG, Object.keys(LANGUAGES).includes(asked) ? asked : 'en', `asked for "${asked}"`);
+    assert.equal(num(1234.5), '1,234.5', `numbers in ${LANG}`);
+  }
+});
+finish('offline list, install details, names, old-tablet rules and languages');

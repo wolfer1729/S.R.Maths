@@ -16,14 +16,15 @@ const LANGUAGES = {                                                 // js/te.js 
   }
 };
 
-const LANG = (() => {
-  const known = x => (/^(en|te)$/.test(x || '') ? x : '');
+/* js/core.js calls this once, when every language file has been read. A language the site does not have gives English */
+function pickLanguage() {
+  const known = x => (Object.keys(LANGUAGES).includes(x) ? x : '');
   if (typeof document === 'undefined') return known(globalThis.START_LANG) || 'en';                    // the tests choose
   const asked = known(new URLSearchParams(location.search).get('lang'));
   let saved = '';
   try { if (asked) localStorage.setItem('sr-maths-lang', asked); saved = known(localStorage.getItem('sr-maths-lang')); } catch { /* private mode */ }
   return asked || saved || known((navigator.language || '').slice(0, 2)) || 'en';
-})();
+}
 
 const numberIn = x => parseFloat(String(x).replace(/<[^>]+>|,/g, '').replace('−', '-'));
 function T(parts, ...gaps) {
