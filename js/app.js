@@ -69,7 +69,8 @@ function home() {
 }
 
 /* ---------- lesson ---------- */
-const ruleCards = rules => `<div class="rules">${rules.map(r => `<div class="rule"><h3>${r.n}</h3><p class="f">${r.f}</p>${r.e ? `<p class="e">${r.e}</p>` : ''}</div>`).join('')}</div>`;
+const lines = s => s.replace(/ &nbsp; /g, '<br>');          // two formulas on one card get a line each
+const ruleCards = rules => `<div class="rules">${rules.map(r => `<div class="rule"><h3>${r.n}</h3><p class="f">${lines(r.f)}</p>${r.e ? `<p class="e">${lines(r.e)}</p>` : ''}</div>`).join('')}</div>`;
 const stepList = steps => `<ol class="steps">${steps.map(s => `<li>${keep(s)}</li>`).join('')}</ol>`;
 let lastTopic = null;
 

@@ -116,6 +116,7 @@ svg { max-width: 100%; height: auto; } svg text { font-family: Lexend, sans-seri
 .steps > li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 2rem; height: 2rem; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; border-radius: 6px; line-height: 1; }
 .col { border-collapse: collapse; font-size: 1.6rem; font-weight: 600; background: #fff; border: 2px solid var(--line); } .col td { min-width: 2.1rem; height: 2.4rem; text-align: center; padding: 0 .1rem; line-height: 1; } .col .carry td { font-size: 1rem; height: 1.5rem; color: var(--soft); } .col .part { color: var(--soft); } .col .line td { border-top: 3px solid var(--ink); } .col .sum td { border-top: 3px solid var(--ink); } .col s { opacity: .45; }
 .ld { padding: .4rem; } .ld .over { border-top: 3px solid var(--ink); } .ld .bar { display: table-cell; border: solid var(--ink); border-width: 3px 0 0 3px; background: none; height: 2.4rem; } .ld .under { border-bottom: 2px solid var(--ink); }
+@supports (width: 1cqi) { .ldw { container-type: inline-size; } .ld { --w: min(2.1rem, (100cqi - 6px) / var(--n)); font-size: min(1.6rem, var(--w) * .92); } .ld td { min-width: var(--w); } }
 .ref { border-collapse: collapse; background: #fff; } .ref td, .ref th { border: 1px solid var(--line); padding: .3rem 1rem; text-align: center; }
 .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
 .rule { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; break-inside: avoid; } .rule h3 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; color: var(--soft); } .rule p { margin: 0; } .rule .f { font-size: 1.2rem; font-weight: 600; } .rule .e { margin-top: .5rem; color: var(--soft); }
@@ -152,5 +153,13 @@ svg { max-width: 100%; height: auto; } svg text { font-family: Lexend, sans-seri
   .shift td, .shift th { min-width: 40px; } .shift th { font-size: .68rem; } .shift td { font-size: 1.5rem; }
   .rung { grid-template-columns: 1fr; gap: .1rem; } .pow > div { grid-template-columns: 2.4rem minmax(0, 1fr) 5.6rem; gap: .5rem; }
   .answers.n3 { grid-template-columns: 1fr; } .answers button { font-size: 1.15rem; } .tt button, .tt th { width: 40px; } .tt tr > :first-child { position: sticky; left: 0; background: var(--paper); }
+}
+@media (max-width: 480px) {
+  .shift td, .shift th { min-width: min(40px, 9vw); padding: .3rem .1rem; } .strip.tight { font-size: .68rem; } .pow b { font-size: .9rem; }
+  .hundred span { font-size: min(.95rem, 4.2vw); } .hundred span:last-child { font-size: min(.95rem, 3.2vw); }
+}
+@media (max-width: 340px) {
+  .many { column-gap: 1rem; } .many .small { grid-template-columns: 40px 1fr auto 40px; column-gap: .2rem; } .many .small [data-by] { width: 40px; } .many .small output { font-size: 1.15rem; }
+  .ref { font-size: .8rem; } .ref td, .ref th { padding: .3rem .2rem; }
 }
 @media print { body { background: #fff; font-size: 10pt; } .top, .noprint { display: none; } .rules { grid-template-columns: 1fr 1fr; gap: .4rem; } .rule { padding: .5rem; } h2 { break-after: avoid; } }

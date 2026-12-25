@@ -162,7 +162,8 @@ function longDivision(a, b, p = 0) {                               // p = decima
   if (p) for (let i = pt - 1; i < n; i++) if (q[i] === '') q[i] = 0;   // 0.05, not .5
   const top = tr('', [['', ''], ...q.map(v => [v, 'c'])], '.');
   const mid = tr(b, [['', ''], ...ds.map((d, i) => [d, i ? 'a over' : 'a over bar'])], '.');
-  return `<table class="col ld" role="presentation">${top}${mid}${rows.join('')}</table>`;
+  const cols = n + 2 + (p ? 1 : 0) + (String(b).length - 1) / 2;    // lets the columns shrink to fit a small phone
+  return `<div class="ldw" style="--n:${cols}"><table class="col ld" role="presentation">${top}${mid}${rows.join('')}</table></div>`;
 }
 
 /* ---------- number line ---------- */
