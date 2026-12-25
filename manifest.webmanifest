@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "S.R.Maths",
+  "short_name": "S.R.Maths",
+  "description": "Maths for children, with slideshows, pictures you can change, and quizzes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7fafe",
+  "theme_color": "#ffce3a",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/wide-1-home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Every topic, from counting to volume" },
+    { "src": "screenshots/wide-2-slideshow.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "A slideshow teaches one small step at a time" },
+    { "src": "screenshots/wide-3-play.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Change the numbers and choose a picture" },
+    { "src": "screenshots/narrow-1-home.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Every topic, from counting to volume" },
+    { "src": "screenshots/narrow-2-slideshow.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "A slideshow teaches one small step at a time" },
+    { "src": "screenshots/narrow-3-play.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Change the numbers and choose a picture" },
+    { "src": "screenshots/narrow-4-practise.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Practise with a picture to help" }
+  ]
+}
