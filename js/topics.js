@@ -650,7 +650,7 @@ const PERCENT = {
       },
       ok: s => s.p > 0 && s.p < 100,
       ask: ({ p, n }) => ({ q: `${A(p + '%')} of ${B(num(n))} = ${qm}`, a: r6(p * n / 100), step: n / 10, w: [r6(p * n / 1000), r6(n - p * n / 100), p] }),
-      rules: [rule('Percent of a number', `${vf('percent', 100)} × number`, `30% of 200 = ${frac(30, 100)} × 200 = 60`), rule('Handy ones', '50% = half &nbsp; 25% = quarter &nbsp; 10% = ÷ 10 &nbsp; 1% = ÷ 100'), rule('It swaps!', `${F.a}% of ${F.b} = ${F.b}% of ${F.a}`, '4% of 50 = 50% of 4 = 2')]
+      rules: [rule('Percent of a number', `${vf('percent', 100)} × number`, `30% of 200 = ${frac(30, 100)} × 200 = 60`), rule('Handy ones', `50% = ${frac(1, 2)} &nbsp; 25% = ${frac(1, 4)} &nbsp; 10% = ${frac(1, 10)} &nbsp; 1% = ${frac(1, 100)}`, '10% of 80 = 80 ÷ 10 = 8'), rule('It swaps!', `${F.a}% of ${F.b} = ${F.b}% of ${F.a}`, '4% of 50 = 50% of 4 = 2')]
     },
     {
       id: 'what', name: 'What percent is it?', controls: [ctl('a', 'Part', 0, 100, 1, 'a'), ctl('b', 'Whole', 5, 100, 5, 'b')], init: { a: 12, b: 40 }, norm: s => { s.a = Math.min(s.a, s.b); },

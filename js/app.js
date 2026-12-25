@@ -13,9 +13,9 @@ phone.addEventListener('change', () => { setNarrow(phone.matches); if (redraw) r
 
 /* scores stay on this device only */
 const store = {
-  all() { try { return JSON.parse(localStorage.getItem('number-rods')) || {}; } catch { return {}; } },
+  all() { try { return JSON.parse(localStorage.getItem('sr-maths')) || {}; } catch { return {}; } },
   best(id) { return this.all()[id] || 0; },
-  save(id, v) { try { const x = this.all(); if (v > (x[id] || 0)) { x[id] = v; localStorage.setItem('number-rods', JSON.stringify(x)); } } catch { /* private mode: play on without saving */ } }
+  save(id, v) { try { const x = this.all(); if (v > (x[id] || 0)) { x[id] = v; localStorage.setItem('sr-maths', JSON.stringify(x)); } } catch { /* private mode: play on without saving */ } }
 };
 
 /* reading aloud */
@@ -223,15 +223,15 @@ function route() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const [t, b, m] = location.hash.replace(/^#\/?/, '').split('/');
   const topic = TOPICS.find(x => x.id === t);
-  let stay = false, title = 'Number Rods: see how maths works';
+  let stay = false, title = 'S.R.Maths: see how maths works';
   if (topic) {
     const tab = topic.tabs.find(x => x.id === b) || topic.tabs[0];
     stay = lesson(topic, tab, m === 'quiz');
-    title = `${topic.name}: ${tab.name} | Number Rods`;
+    title = `${topic.name}: ${tab.name} | S.R.Maths`;
   } else {
     lastTopic = null;
-    if (t === 'tables') { tables(); title = 'Times tables | Number Rods'; }
-    else if (t === 'formulas') { formulas(); title = 'Formula book | Number Rods'; }
+    if (t === 'tables') { tables(); title = 'Times tables | S.R.Maths'; }
+    else if (t === 'formulas') { formulas(); title = 'Formula book | S.R.Maths'; }
     else home();
   }
   document.title = title;

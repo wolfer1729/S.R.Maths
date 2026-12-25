@@ -1,4 +1,4 @@
-# Number Rods
+# S.R.Maths
 
 Visual maths lessons for children. Move a slider and the picture, the formula and the step-by-step working all change together. Every lesson has a 10-question quiz with three levels.
 
@@ -17,22 +17,13 @@ It is a plain website: no installation, no accounts, no adverts and no tracking.
 
 Each of the four operations is taught with whole numbers, negative numbers, decimals and fractions. There is also a times-table grid and a printable formula book.
 
-## Put it online with GitHub Pages
+## Hosting
 
-1. Create an empty **public** repository at <https://github.com/new>. Do not add a README there.
-2. In this folder, run these two commands with your own names filled in:
+GitHub Pages serves the `main` branch at <https://wolfer1729.github.io/S.R.Maths/>. Every `git push` to `main` updates the site after a minute or two.
 
-   ```
-   git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
-   git push -u origin main
-   ```
+Pages has to be switched on once: open **Settings → Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**, and press **Save**.
 
-3. On GitHub, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/ (root)**, and press **Save**.
-4. After a minute or two the site is at `https://YOUR-NAME.github.io/YOUR-REPO/`.
-
-Every later `git push` updates the site.
-
-To use it without the internet, open `index.html` in a browser.
+To use the app without the internet, open `index.html` in a browser.
 
 ## Change or add a lesson
 
